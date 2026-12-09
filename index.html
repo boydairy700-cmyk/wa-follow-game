@@ -358,7 +358,7 @@ function addCitizens(T,i){T.crowd=[];const sk=['#e8b98a','#d9a273','#b87c4f'];
 function addFloor(i,name,silent){const T=S.towers[i];const f=T.floors++;T.cnt++;if(T.crowd)T.crowd.forEach((c,q)=>c.userData.jump=.35+q*.05);
  const g=new THREE.Group();const c=f%2?T.k.c[2]:T.k.c[0];
  bx(g,2.3,1,1.7,c,0,0,0);for(let q=-1;q<=1;q++){bx(g,.4,.5,.1,'#fff6c8',q*.7,.05,.86)}bx(g,2.4,.08,1.8,'#00000022'.slice(0,7),0,.5,0);
- g.position.set(TX(i),.35+f+.5+14,0);g.userData={v:0,f};world.add(g);T.meshes.push(g);
+ g.position.set(TX(i),.35+f+.5+(silent?0:14),0);g.userData={v:0,f};world.add(g);T.meshes.push(g);
  if(!silent&&T.cnt%5==0)boomW(TX(i),T.floors+3,0,26,1.3,[T.k.c[0],'#ffffff',T.k.c[2],'#ffe14a']);
  if(!silent){toast(name,T.k.ar,T.k);float(TX(i)*60+540,1000,'+1','#fff',34)}}
 function startWave(small){S.waves=S.waves||[];S.waves.push({wx:22,hit:!!small,amp:small?.5:1});if(!small)S.alert=S.t;S.waveInst.wv.visible=true}
